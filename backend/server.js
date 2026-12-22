@@ -9,7 +9,16 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors());
+const cors = require('cors');
+
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://jobflow-g5q4.vercel.app',
+    'https://jobflow-murex-xi.vercel.app',
+  ],
+  credentials: true,
+}));
 app.use(express.json());
 app.use('/api/auth', require('./routes/authroutes'));
 app.use('/api/applications', require('./routes/applicationroutes'));
