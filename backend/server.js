@@ -12,8 +12,7 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://jobflow-g5q4.vercel.app',
-    'https://jobflow-murex-xi.vercel.app',
+    /\.vercel\.app$/,
   ],
   credentials: true,
 }));
